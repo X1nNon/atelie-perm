@@ -1,0 +1,8 @@
+*
+!.gitignore
+!index.html
+!styles.css
+!app.js
+!assets/
+!assets/**
+!.nojekyll
