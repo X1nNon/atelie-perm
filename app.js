@@ -36,9 +36,9 @@ function syncHeader(){
 }
 syncHeader();
 window.addEventListener('scroll',syncHeader,{passive:true});
-let pastHero=false,atMap=false;
+let pastHero=false,atMap=false,atOrder=false;
 function mobileBar(){
- const show=mobile.matches && pastHero && !atMap;
+ const show=mobile.matches && pastHero && !atMap && !atOrder;
  $('.mbar').classList.toggle('on',show);
  $('.mbar').inert=!show;
 }
@@ -46,17 +46,21 @@ mobile.addEventListener('change',mobileBar);
 new IntersectionObserver(([entry])=>{
  pastHero=!entry.isIntersecting && entry.boundingClientRect.top<0;
  mobileBar();
-},{rootMargin:'-70px 0px 0px'}).observe($('.actions'));
+},{rootMargin:'55px 0px 0px'}).observe($('.actions'));
 new IntersectionObserver(([entry])=>{
  atMap=entry.isIntersecting || entry.boundingClientRect.top<0;
  mobileBar();
 }).observe($('#contacts'));
+new IntersectionObserver(([entry])=>{
+ atOrder=entry.isIntersecting;
+ mobileBar();
+},{rootMargin:'-65px 0px 0px'}).observe($('#request'));
 function theme(){
  const night=root.dataset.view==='night';
  const text=night?'Светлая тема':'Тёмная тема';
  $('#theme span').textContent=text;
  $('#theme').setAttribute('aria-label',text);
- $('#theme use').setAttribute('href','assets/symbols.svg#'+(night?'sun':'moon'));
+ $('#theme use').setAttribute('href','assets/symbols.svg?v=3#'+(night?'sun':'moon'));
 }
 theme();
 $('#theme').onclick=()=>{
@@ -113,6 +117,7 @@ all('[data-image]').forEach(btn=>btn.onclick=()=>{
   side=Number(btn.dataset.image);
   detail=btn.classList.contains('expand');
   preview();
+  $('#use-work span').textContent=activeWork.dataset.category==='tone'?'Выбрать услугу':'Выбрать фасон';
   large.showModal();
   large.scrollTop=0;
 });
@@ -149,52 +154,319 @@ $('#review-back').onclick=()=>turn(-1);
 $('#review-next').onclick=()=>turn(1);
 swipe($('.quotes'),turn);
 
-const connect=$('#connect'),draft=$('#draft'),copy=$('#copy');
-const whatsapp='https://wa.me/79824745691';
-const telegram='https://t.me/+79824745691';
-const defaultHint=$('#hint').textContent;
-const telegramLink=$('.channels a:nth-child(2)');
-function resetCopy(){
- copy.querySelector('span').textContent='Скопировать текст';
+large.querySelector('.close').onclick=()=>large.close();
+large.addEventListener('click',e=>{if(e.target===large)large.close()});
+
+// Заявка не зависит от того, открыт ли сейчас фильтр галереи.
+const order=$('#order'), request=$('#request'), letter=$('#letter');
+const service=$('#service'),person=$('#person'), phone=$('#phone');
+const fileInput=$('#photos'), drop=$('#drop'), reviewOrder=$('#review-order');
+const samples=$('#samples'),unpick=$('#unpick');
+const sampleService=work=>({'3173':'tint','3451':'clean'}[work.dataset.id]||work.dataset.category);
+let selected=null;
+
+function icon(name){
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+ svg.setAttribute('aria-hidden','true');
+ use.setAttribute('href','assets/symbols.svg?v=3#'+name);
+ svg.append(use);
+ return svg;
 }
-function syncQuestion(){
- const q=draft.value.trim();
- const query=q?'?text='+encodeURIComponent(q):'';
- $('#wa').href=whatsapp+query;
- telegramLink.href=telegram+query;
- copy.disabled=!q;
- resetCopy();
+function choose(work,value){
+ selected=work;
+ service.value=work?sampleService(work):value;
+ $('#length-field').hidden=['repair','leather','tint','clean'].includes(service.value);
+ $('#length').disabled=$('#length-field').hidden;
+ $('#wishes').placeholder=({
+   tint:'Например, мех на плечах выгорел. Хочу вернуть исходный цвет.',
+   clean:'Например, на светлом мехе появилась желтизна.',
+   repair:'Например, нужно заменить крючки и зашить подкладку.',
+   leather:'Например, на рукавах куртки появились потёртости.',
+   shorten:'Например, хочу укоротить шубу, но сохранить фасон.',
+   sheep:'Например, хочу сделать дублёнку свободнее и заменить застёжку.',
+   sew:'Что вы хотите сшить? Расскажите о фасоне и материале.'
+ })[service.value]||'Например, шуба тесна в плечах. Хочу расширить её и оставить капюшон.';
+ [...samples.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(works[i]===work)));
+ $('#selection').textContent=work?work.querySelector('h3').textContent:'Можно оставить заявку без примера.';
+ unpick.hidden=!work;
 }
-draft.oninput=syncQuestion;
-function ask(btn){
- const work=btn.closest('article');
- const title=btn.closest('article,.cost')?.querySelector('h3').textContent;
- const question=btn.dataset.ask;
- $('#copyblock').hidden=!question;
- $('#chosen').textContent=title || '';
- $('#hint').textContent=question?'Для ВК скопируйте текст. Фотографии вещи можно прикрепить в переписке.':defaultHint;
- const source=work?'\n'+work.querySelector('.byline a').href:'';
- draft.value=question?'Здравствуйте! '+question+' Сколько это стоит и какие сроки?'+source:'';
- syncQuestion();
- connect.showModal();
- draft.style.height='auto';
- if(question)draft.style.height=Math.min(215,draft.scrollHeight+3)+'px';
- connect.scrollTop=0;
+function scrollToRequest(){
+ if(location.hash!=='#request')history.pushState(null,'','#request');
+ request.focus({preventScroll:true});
+ request.scrollIntoView({block:'start'});
 }
-all('[data-ask]').forEach(btn=>btn.onclick=()=>ask(btn));
-$('#like').onclick=()=>{large.close();ask(activeWork.querySelector('[data-ask]'))};
-copy.onclick=async()=>{
- try{
-   await navigator.clipboard.writeText(draft.value);
-   copy.querySelector('span').textContent='Текст скопирован';
- }catch{
-   draft.focus();
-   draft.select();
-   copy.querySelector('span').textContent='Выделили текст. Скопируйте его.';
- }
+function openOrder(work=null,kind=null){
+ letter.hidden=true;
+ order.hidden=false;
+ if(work||kind)choose(work,kind);
+ scrollToRequest();
+}
+for(const work of works){
+ const sample=document.createElement('button');
+ sample.type='button';
+ sample.className='frame after';
+ sample.title=work.querySelector('h3').textContent;
+ sample.setAttribute('aria-label',sample.title);
+ const image=work.querySelector('.after img').cloneNode();
+ image.sizes='90px';
+ image.loading='lazy';
+ sample.append(image,icon('check'));
+ sample.onclick=()=>choose(selected===work?null:work,service.value);
+ samples.append(sample);
+ work.querySelector('[data-choose]').onclick=()=>openOrder(work);
+}
+choose(null,'help');
+service.onchange=()=>choose(selected && service.value===sampleService(selected)?selected:null,service.value);
+unpick.onclick=()=>{
+ const i=works.indexOf(selected);
+ choose(null,service.value);
+ samples.children[i]?.focus({preventScroll:true});
 };
-all('dialog').forEach(d=>{
- d.querySelector('.close').onclick=()=>d.close();
- d.addEventListener('click',e=>{if(e.target===d)d.close()});
-});
-connect.addEventListener('close',()=>{draft.value='';syncQuestion()});
+all('[data-service]').forEach(btn=>btn.onclick=()=>openOrder(null,btn.dataset.service));
+all('a[href="#request"]').forEach(link=>link.addEventListener('click',e=>{
+ if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+ e.preventDefault();
+ openOrder();
+}));
+$('#use-work').onclick=()=>{large.close();openOrder(activeWork)};
+$('#edit-order').onclick=()=>openOrder();
+
+// Файлы остаются в этой вкладке. Для письма используем проверенные изображения.
+const files=[];
+const MB=1024*1024;
+const formats={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+let loading=false;
+async function preparePhoto(file){
+ if(!Object.hasOwn(formats,file.type))throw Error('Выберите фото в формате JPG, PNG или WebP.');
+ if(file.size>10*MB)throw Error('Размер каждого фото не должен превышать 10 МБ.');
+ const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+ const magic=String.fromCharCode(...bytes);
+ if(!({'image/jpeg':magic.startsWith('\xff\xd8\xff'),'image/png':magic.startsWith('\x89PNG\r\n\x1a\n'),
+   'image/webp':magic.startsWith('RIFF') && magic.slice(8)==='WEBP'})[file.type])throw Error('Не удалось открыть фото. Выберите другой снимок.');
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+ try{
+   img.src=url;
+   await img.decode();
+   // Крупные снимки со смартфона уменьшаем, чтобы 5 вложений поместились в одно письмо.
+   if(file.size<=2*MB)return file;
+   const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+   const canvas=document.createElement('canvas');
+   canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+   canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   const ctx=canvas.getContext('2d',{alpha:false});
+   ctx.fillStyle='white';
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   const result=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.86));
+   canvas.width=canvas.height=0;
+   if(!result || result.size>3*MB)throw Error();
+   return result;
+ }catch{
+   throw Error('Не удалось открыть фото. Выберите другой снимок.');
+ }finally{URL.revokeObjectURL(url)}
+}
+function drawPhotos(){
+ const list=$('#attachments');
+ list.replaceChildren();
+ list.hidden=!files.length;
+ files.forEach(({url},i)=>{
+   const wrap=document.createElement('div'),image=new Image(),btn=document.createElement('button');
+   wrap.className='file';
+   image.src=url;
+   image.alt='Фото вещи '+(i+1);
+   btn.type='button';
+   btn.setAttribute('aria-label','Удалить фото '+(i+1));
+   btn.append(icon('x'));
+   btn.onclick=()=>{
+     if(loading)return;
+     URL.revokeObjectURL(url);
+     files.splice(i,1);
+     $('#photo-error').textContent='';
+     drawPhotos();
+     (list.querySelectorAll('button')[Math.min(i,files.length-1)]||fileInput).focus({preventScroll:true});
+   };
+   wrap.append(image,btn);
+   list.append(wrap);
+ });
+ $('#add-photo').textContent=loading?'Готовим фото…':files.length?'Добавить ещё фото':'Добавить фото';
+ drop.hidden=files.length===5;
+ fileInput.disabled=loading||drop.hidden;
+}
+async function addPhotos(items){
+ if(loading||!items.length)return;
+ loading=true;
+ reviewOrder.disabled=true;
+ drawPhotos();
+ const errors=new Set();
+ $('#photo-error').textContent='';
+ try{
+   for(const file of items){
+     if(files.length===5){errors.add('Можно прикрепить до 5 фото. Чтобы заменить снимок, удалите один из выбранных.');break;}
+     const id=[file.name,file.size,file.lastModified].join('/');
+     if(files.some(item=>item.id===id)){errors.add('Это фото уже добавлено.');continue;}
+     try{
+       const data=await preparePhoto(file);
+       files.push({id,data,url:URL.createObjectURL(data)});
+     }catch(e){errors.add(e.message);}
+   }
+ }finally{
+   loading=false;
+   reviewOrder.disabled=false;
+   drawPhotos();
+   $('#photo-error').textContent=[...errors].join(' ');
+ }
+}
+fileInput.onchange=()=>{
+ const batch=[...fileInput.files];
+ fileInput.value='';
+ addPhotos(batch);
+};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('active')};
+drop.ondragleave=()=>drop.classList.remove('active');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('active');addPhotos([...e.dataTransfer.files])};
+
+// Общая модель для экрана проверки и почтового файла.
+function contactError(el,message){
+ el.setAttribute('aria-invalid',String(!!message));
+ $('#'+el.id+'-error').textContent=message;
+}
+[person,phone].forEach(el=>el.oninput=()=>contactError(el,''));
+function validate(){
+ const number=phone.value.trim();
+ const digits=number.replace(/\D/g,'');
+ const valid=/^\+?[\d\s()\-]+$/.test(number)&&(
+    number.startsWith('+')&&!number.startsWith('+7')?/^[1-9]\d{7,14}$/.test(digits):/^(?:7|8)?[3498]\d{9}$/.test(digits)
+ );
+ contactError(person,/\p{L}/u.test(person.value)?'':'Укажите имя.');
+ contactError(phone,valid?'':'Проверьте номер, например +7 912 345-67-89.');
+ const invalid=order.querySelector('[aria-invalid=true]');
+ invalid?.focus();
+ return !invalid;
+}
+function makeLetter(){
+ const length=$('#length').disabled?'':$('#length').value.trim();
+ const fields=[
+  ['Имя',person.value.trim()],
+  ['Телефон',phone.value.trim()],
+  ['Желаемая длина',length?length+(/^\d{1,3}([.,]\d+)?$/.test(length)?' см':''):''],
+  ['Пожелания',$('#wishes').value.trim()]
+ ].filter(([,value])=>value);
+ const work=selected?{title:selected.querySelector('h3').textContent,url:selected.querySelector('.byline a').href,
+   image:selected.querySelector('.after img').src}:null;
+ const title=service.value==='help'?'Подобрать вариант':service.selectedOptions[0].textContent;
+ return {title,work,fields,photos:files.slice()};
+}
+function showLetter({title,work,fields,photos}){
+ $('#subject').textContent=title;
+ $('#reference').hidden=!work;
+ if(work){
+   $('#reference-img').src=work.image;
+   $('#reference-link span').textContent=work.title;
+   $('#reference-link').href=work.url;
+ }
+ const list=$('#letter-fields');
+ list.replaceChildren();
+ for(const [label,value] of fields){
+    const dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;
+    dd.textContent=value;
+    list.append(dt,dd);
+ }
+ const images=$('#letter-images');
+ images.hidden=!photos.length;
+ images.replaceChildren(...photos.map(({url},i)=>{
+    const image=new Image();
+    image.src=url;
+    image.alt='Приложенное фото '+(i+1);
+    return image;
+ }));
+ $('#download-error').textContent='';
+ $('#clear-order').textContent='Очистить заявку';
+ order.hidden=true;
+ letter.hidden=false;
+ scrollToRequest();
+ letter.focus({preventScroll:true});
+ reveal(letter);
+}
+let currentLetter;
+order.onsubmit=e=>{
+ e.preventDefault();
+ if(loading||!validate())return;
+ currentLetter=makeLetter();
+ showLetter(currentLetter);
+};
+reviewOrder.disabled=false;
+
+function base64Text(text){
+ return btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+}
+function attachment(blob){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result.split(',')[1]);
+  reader.onerror=reject;
+  reader.readAsDataURL(blob);
+ });
+}
+async function emailFile({title,work,fields,photos}){
+ const rows=['Заявка с сайта ателье','Услуга: '+title];
+ if(work)rows.push('Выбранная работа: '+work.title,work.url);
+ for(const [label,value] of fields)rows.push(label+': '+value);
+ const boundary='atelier-'+Date.now();
+ const wrap=s=>s.match(/.{1,76}/g).join('\r\n');
+ const subject=['Заявка в ателье. ',title].map(s=>'=?UTF-8?B?'+base64Text(s)+'?=').join('\r\n ');
+ const parts=[
+   'Date: '+new Date().toUTCString(),
+   'From: Atelier <preview@atelier.invalid>',
+   'Subject: '+subject,
+   'MIME-Version: 1.0',
+   'Content-Type: multipart/mixed; boundary="'+boundary+'"',
+   '', '--'+boundary,
+   'Content-Type: text/plain; charset=UTF-8',
+   'Content-Transfer-Encoding: base64','',
+   wrap(base64Text(rows.join('\r\n').replace(/\r?\n/g,'\r\n')))
+ ];
+ for(const [i,{data}] of photos.entries()){
+   const name='photo-'+(i+1)+'.'+formats[data.type];
+   parts.push('--'+boundary,'Content-Type: '+data.type+'; name="'+name+'"',
+     'Content-Disposition: attachment; filename="'+name+'"','Content-Transfer-Encoding: base64','',
+     wrap(await attachment(data)));
+ }
+ parts.push('--'+boundary+'--','');
+ return new Blob([parts.join('\r\n')],{type:'message/rfc822'});
+}
+$('#download').onclick=async e=>{
+ const btn=e.currentTarget;
+ btn.disabled=true;
+ const snapshot=currentLetter;
+ try{
+   const file=await emailFile(snapshot);
+   if(letter.hidden||snapshot!==currentLetter)return;
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(file);
+   a.download='Заявка в ателье.eml';
+   document.body.append(a);
+   a.click();
+   a.remove();
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ }catch{
+   $('#download-error').textContent='Не удалось подготовить письмо. Попробуйте ещё раз.';
+ }finally{btn.disabled=false}
+};
+$('#clear-order').onclick=e=>{
+ if(e.currentTarget.textContent==='Очистить заявку'){
+   e.currentTarget.textContent='Подтвердить удаление';
+   return;
+ }
+ files.forEach(item=>URL.revokeObjectURL(item.url));
+ files.length=0;
+ order.reset();
+ $('#photo-error').textContent='';
+ drawPhotos();
+ currentLetter=null;
+ $('#letter-fields').replaceChildren();
+ $('#letter-images').replaceChildren();
+ openOrder(null,'help');
+};
