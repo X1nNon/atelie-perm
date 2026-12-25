@@ -1,187 +1,265 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="Перекрой шуб и дублёнок в Перми. Сравните работы до и после, выберите фасон и посмотрите цены авторского мехового ателье на Полины Осипенко, 56.">
-  <title>Перекрой шуб в Перми | Авторское меховое ателье</title>
-  <meta property="og:title" content="Авторское меховое ателье в Перми">
-  <meta property="og:description" content="Макет главной страницы. Примеры перекроя и подбор фасона по фото.">
-  <meta property="og:image" content="https://x1nnon.github.io/atelie-perm/assets/og.jpg">
+  <title>Перешив шуб и дублёнок в Перми | Авторское меховое ателье</title>
+  <meta name="description" content="Как перешить шубу, если она стала мала или не нравится фасон. Работы ателье до и после, цены и связь с мастером. Пермь, Полины Осипенко, 56.">
+  <meta property="og:title" content="Перешив шуб и дублёнок в Перми">
+  <meta property="og:description" content="Работы авторского мехового ателье до и после, цены и связь с мастером.">
+  <meta property="og:image" content="https://x1nnon.github.io/atelie-perm/assets/fitting.jpg">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple.png">
-  <link rel="preload" href="assets/fonts/c-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/c-cyrillic-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/r-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" imagesrcset="assets/img/cover-1080.webp 1080w, assets/img/cover-1880.webp 1880w" imagesizes="(max-width: 700px) 174vw, 100vw">
-  <script>try {const mode = localStorage.getItem('atelier-mode'); if (['light','dark'].includes(mode)) document.documentElement.dataset.mode=mode} catch {}</script>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="app.js"></script>
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/atelier.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/prata-cyrillic.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/onest-cyrillic.woff2">
+  <link rel="preload" as="image" imagesrcset="assets/img/fitting-1060.webp 1060w, assets/img/fitting-1840.webp 1840w" imagesizes="(max-width:740px) 202vw, 100vw">
+  <script>try { if(localStorage.getItem('perm-view')==='night') document.documentElement.dataset.view='night' } catch {}</script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">К содержанию</a>
-  <header>
-    <div class="wrap head">
-      <a class="brand" href="#top" aria-label="Авторское меховое ателье, наверх"><img width="54" height="54" src="assets/mark.svg" alt=""><span>Авторское<small>Меховое ателье</small></span></a>
-      <nav id="menu" aria-label="Разделы страницы">
-        <a href="#works">До и после</a><a href="#price">Услуги и цены</a><a href="#advice">Консультация</a><a href="#contacts">Контакты</a>
-      </nav>
-      <div class="tools">
-        <a class="phone" href="tel:+79824745691" aria-label="Позвонить в ателье, +7 982 474-56-91"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg> <span>+7 982 474-56-91</span></a>
-        <button id="theme" class="icon" aria-label="Сменить тему"><svg aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg> <svg aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg></button>
-        <button class="menu-btn icon" aria-label="Меню" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true"><use href="assets/icons.svg#list"></use></svg> <svg aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
-      </div>
+<a class="skip" href="#works">К работам</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="#top" aria-label="Авторское меховое ателье. Наверх"><img src="assets/emblem.svg" alt="" width="50" height="50"><span>Авторское<small>Меховое ателье</small></span></a>
+    <nav id="menu" aria-label="Навигация">
+      <a href="#works">Наши работы</a><a href="#price">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Как нас найти</a>
+    </nav>
+    <div class="head-links">
+      <a href="tel:+79824745691" class="tel" aria-label="Позвонить в ателье, +7 982 474-56-91"><svg aria-hidden="true"><use href="assets/symbols.svg#phone"></use></svg> <span>+7 982 474-56-91</span></a>
+      <button class="write" data-ask=""><svg aria-hidden="true"><use href="assets/symbols.svg#chat-circle-dots"></use></svg> Написать</button>
+      <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg aria-hidden="true"><use href="assets/symbols.svg#list"></use></svg> <svg aria-hidden="true"><use href="assets/symbols.svg#x"></use></svg></button>
     </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="portrait">
-        <img src="assets/img/cover-1880.webp" srcset="assets/img/cover-1080.webp 1080w, assets/img/cover-1880.webp 1880w" sizes="(max-width: 700px) 174vw, 100vw" width="1880" height="836" alt="" fetchpriority="high">
-        <div class="feature collar">
-          <button type="button" class="pin" aria-label="Изменить воротник" aria-expanded="false" aria-controls="collar"><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button>
-          <div class="note" id="collar" hidden><strong>Воротник</strong><p>Из капюшона можно сделать отложной воротник.</p><a href="#works" data-jump="2">Посмотреть пример <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down-right"></use></svg></a></div>
-        </div>
-        <div class="feature sleeve">
-          <button type="button" class="pin" aria-label="Изменить линию плеча" aria-expanded="false" aria-controls="sleeve"><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></button>
-          <div class="note" id="sleeve" hidden><strong>Линия плеча</strong><p>Посмотрите, как меняется посадка со спущенным плечом.</p><a href="#works" data-jump="3">Посмотреть пример <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down-right"></use></svg></a></div>
-        </div>
-      </div>
-      <div class="wrap intro">
-        <div class="kicker">Перекрой шуб в Перми</div>
-        <h1 id="headline">Новый фасон<br><em>для вашей шубы</em></h1>
-        <p>Шуба стала мала или годами висит в&nbsp;шкафу? Покажите её мастеру. Подскажем, как изменить крой, длину и&nbsp;посадку.</p>
-        <div class="actions">
-          <a class="btn" href="#works">Выбрать фасон <svg aria-hidden="true"><use href="assets/icons.svg#arrow-down-right"></use></svg></a>
-          <button class="plain" data-open><svg aria-hidden="true"><use href="assets/icons.svg#camera"></use></svg> Консультация по фото</button>
-        </div>
-      </div>
-    </section>
-    <section id="works" class="wrap section" aria-labelledby="work-title">
-      <div class="bar">
-        <h2 id="work-title">До и <em>после</em> перекроя</h2>
-        <div class="arr">
-          <span class="counter"><b id="num">01</b><i></i>04</span>
-          <button class="icon prev" aria-label="Предыдущая работа"><svg aria-hidden="true"><use href="assets/icons.svg#arrow-left"></use></svg></button>
-          <button class="icon next" aria-label="Следующая работа"><svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
-        </div>
-      </div>
-      <div class="showcase">
-        <div class="view">
-          <a href="assets/img/3772-1-1280.webp" class="zoom" aria-label="Увеличить фото до и после">
-            <img id="photo" width="1280" height="1280" src="assets/img/3772-1-1280.webp" srcset="assets/img/3772-1-640.webp 640w, assets/img/3772-1-1280.webp 1280w" sizes="(max-width:700px) 92vw, 46vw" alt="Длинная шуба из стриженой норки до перекроя и короткая куртка после">
-            <span class="magnify"><svg aria-hidden="true"><use href="assets/icons.svg#magnifying-glass-plus"></use></svg></span>
-          </a>
-        </div>
-        <div class="story">
-          <div class="choices" aria-label="Примеры работ" role="group">
-            <button class="thumb" aria-label="Куртка из стриженой норки" aria-pressed="true" data-id="3772" data-desc="Длинная шуба стала мала. Из неё сшили короткую куртку на молнии с объёмным воротником. Светлый мех оставили по низу куртки и на рукавах." data-alt="Длинная шуба из стриженой норки до перекроя и короткая куртка после"><img width="200" height="200" src="assets/img/3772-1-200.webp" alt=""></button>
-            <button class="thumb" aria-label="Косуха из двух шуб" aria-pressed="false" data-id="3540" data-desc="Для этой косухи взяли две норковые шубы. Полосы меха шли поперёк, а при перекрое их развернули вдоль. Добавили косую молнию и тёмные лацканы." data-alt="Синяя норковая шуба и косуха с тёмными лацканами"><img width="200" height="200" src="assets/img/3540-1-200.webp" alt=""></button>
-            <button class="thumb" aria-label="Дублёнка с воротником" aria-pressed="false" data-id="3511" data-desc="Дублёнку укоротили и за счёт этого сделали просторнее. Убрали приталенный силуэт, а неудобный капюшон перекроили в отложной воротник." data-alt="Длинная коричневая дублёнка с капюшоном и короткая с отложным воротником"><img width="200" height="200" src="assets/img/3511-1-200.webp" alt=""></button>
-            <button class="thumb" aria-label="Дублёнка со спущенным плечом" aria-pressed="false" data-id="3766" data-desc="Увеличили размер дублёнки и изменили крой рукавов. Линию плеча опустили, вместо пуговиц вшили молнию. Капюшон оставили." data-alt="Чёрная дублёнка до и после изменения плеча и застёжки"><img width="200" height="200" src="assets/img/3766-1-200.webp" alt=""></button>
-          </div>
-          <div aria-live="polite" aria-atomic="true">
-            <h3 id="name">Куртка из стриженой норки</h3>
-            <p id="description">Длинная шуба стала мала. Из неё сшили короткую куртку на молнии с объёмным воротником. Светлый мех оставили по низу куртки и на рукавах.</p>
-          </div>
-          <button class="btn" data-open="model">Хочу такой фасон <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></button>
-          <a class="source" href="https://vk.ru/wall-76214114_3772" target="_blank" rel="noopener noreferrer">Посмотреть работу в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="price" class="section" aria-labelledby="price-title">
-      <div class="wrap pricing">
-        <div>
-          <h2 id="price-title">Услуги <em>и цены</em></h2>
-          <p>Цена зависит от состояния вещи и&nbsp;того, что вы хотите изменить. Для&nbsp;начала можно показать фото.</p>
-          <button class="plain" data-open><svg aria-hidden="true"><use href="assets/icons.svg#camera"></use></svg> Консультация по фото</button>
-        </div>
-        <div class="prices">
-          <details><summary><span>Перекрой шуб</span><b>40&nbsp;000 - 65&nbsp;000&nbsp;₽</b><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-            <p>Если шуба стала тесной или хочется другой фасон, обсудим, как изменить размер, длину и крой. <a href="https://m.vk.ru/product-76214114_12683041" target="_blank" rel="noopener noreferrer">Услуга в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a></p></details>
-          <details><summary><span>Перешив дублёнок</span><b>25&nbsp;000 - 40&nbsp;000&nbsp;₽</b><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-            <p>Можно укоротить дублёнку, заменить застёжку или переделать капюшон в воротник. Примеры есть в галерее. <a href="https://m.vk.ru/product-76214114_12682976" target="_blank" rel="noopener noreferrer">Услуга в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a></p></details>
-          <details><summary><span>Мелкий ремонт меховых изделий</span><b>1&nbsp;500 - 3&nbsp;500&nbsp;₽</b><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-            <p>Зашьём разрыв, укоротим рукава, заменим крючки и петли. Покажите повреждение крупным планом, чтобы мастер мог оценить объём ремонта. <a href="https://m.vk.ru/product-76214114_12682956" target="_blank" rel="noopener noreferrer">Услуга в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a></p></details>
-          <details><summary><span>Покраска кожаных изделий</span><b>6&nbsp;500 - 9&nbsp;000&nbsp;₽</b><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-            <p>Для консультации сфотографируйте вещь при дневном свете и отдельно покажите участки, где изменился цвет. <a href="https://m.vk.ru/product-76214114_12683058" target="_blank" rel="noopener noreferrer">Услуга в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a></p></details>
-          <details><summary><span>Пошив одежды</span><b>4&nbsp;500 - 30&nbsp;000&nbsp;₽</b><svg aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg></summary>
-            <p>Шьём пальто, жакеты, брюки, повседневные и вечерние платья. Для примера можно показать фото понравившейся модели. <a href="https://m.vk.ru/product-76214114_12683036" target="_blank" rel="noopener noreferrer">Услуга в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a></p></details>
-          <p class="fine">Цены из <a href="https://m.vk.ru/indposhivperm" target="_blank" rel="noopener noreferrer">каталога ателье</a> на 25 декабря 2026 года. Точную стоимость уточните у мастера.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="advice" class="section wrap advice" aria-labelledby="help-title">
-      <img src="assets/img/studio-1200.webp" srcset="assets/img/studio-640.webp 640w, assets/img/studio-1200.webp 1200w" sizes="(max-width:700px) 92vw, 46vw" loading="lazy" width="1200" height="900" alt="Портновские ножницы, мех и катушки бордовых ниток">
-      <div>
-        <h2 id="help-title">Что можно сшить<br><em>из вашей шубы?</em></h2>
-        <p>Сфотографируйте шубу целиком спереди и&nbsp;сзади. Если мех потёрся, покажите эти места крупным планом.</p>
-        <p>Расскажите, что вам неудобно и&nbsp;какую длину хочется оставить. Если пока не выбрали фасон, мастер подскажет, какие варианты подойдут.</p>
-        <button class="btn" data-open><svg aria-hidden="true"><use href="assets/icons.svg#camera"></use></svg> Консультация по фото</button>
-        <span class="free">Бесплатно</span>
-      </div>
-    </section>
-  </main>
-  <footer id="contacts">
-    <div class="wrap">
-      <div class="contact">
-        <h2>Как нас <em>найти</em></h2>
-        <div><h3>Пермь, Полины Осипенко, 56</h3><p>Вход через магазин «Евроткань»<br>Остановка «Комсомольская площадь»</p>
-          <a class="textlink" href="https://yandex.ru/maps/org/avtorskoye_mekhovoye_atelye/22007007330/" target="_blank" rel="noopener noreferrer">Открыть на карте <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
-        </div>
-        <div><a class="bigphone" href="tel:+79824745691">+7 982 474-56-91</a><p>Перед визитом уточните<br>время работы по телефону</p>
-          <a class="textlink" href="https://vk.ru/indposhivperm" target="_blank" rel="noopener noreferrer">Ателье в ВК <svg aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></a>
-        </div>
-      </div>
-      <div class="foot"><span>Авторское меховое ателье</span><span>Макет сайта. Заявки не отправляются.</span><a class="icon" href="#top" aria-label="Наверх"><svg aria-hidden="true"><use href="assets/icons.svg#arrow-up"></use></svg></a></div>
-    </div>
-  </footer>
-  <div class="mbar" inert>
-    <button class="btn" data-open><svg aria-hidden="true"><use href="assets/icons.svg#camera"></use></svg> Консультация по фото</button>
-    <a class="icon" href="tel:+79824745691" aria-label="Позвонить в ателье"><svg aria-hidden="true"><use href="assets/icons.svg#phone"></use></svg></a>
   </div>
-  <dialog id="lightbox" aria-label="Фото работы">
-    <div class="viewer">
-      <button class="icon close" aria-label="Закрыть фото" autofocus><svg aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
-      <img id="large" alt="Сравнение до и после" width="1280" height="1280">
-      <div class="angles"><button aria-pressed="true">Спереди</button><button aria-pressed="false">Детали</button></div>
-    </div>
-  </dialog>
-  <dialog id="request" aria-labelledby="form-title">
-    <div class="sheet">
-      <button class="icon close" aria-label="Закрыть заявку"><svg aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
-      <h2 id="form-title" tabindex="-1" autofocus>Консультация по фото</h2>
-      <p class="demo">Это макет. Фотографии и контакты остаются на вашем устройстве.</p>
-      <form id="form" method="dialog" novalidate>
-        <label for="model">Какой фасон вам нравится?</label>
-        <div class="choice">
-          <div class="sample" hidden><img alt="" width="90" height="90" id="sample"></div>
-          <select id="model"><option value="">Помогите выбрать</option><option value="0">Куртка из стриженой норки</option><option value="1">Косуха из двух шуб</option><option value="2">Дублёнка с воротником</option><option value="3">Дублёнка со спущенным плечом</option></select>
-        </div>
-        <label for="length">Желаемая длина</label>
-        <input id="length" maxlength="70" placeholder="Например, до середины бедра или 75 см">
-        <label for="photos">Фото вашей вещи</label>
-        <label class="upload" for="photos"><svg aria-hidden="true"><use href="assets/icons.svg#camera"></use></svg> <span>Добавить фото <small>До 5 файлов, каждый до 10 МБ</small></span><input id="photos" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple></label>
-        <div id="files"></div>
-        <p role="alert" id="file-error"></p>
-        <div class="people">
-          <div><label for="who">Ваше имя</label><input id="who" maxlength="55" placeholder="Имя" autocomplete="off"></div>
-          <div><label for="phone">Телефон для связи</label><input type="tel" id="phone" autocomplete="off" maxlength="24" placeholder="+7 (___) ___-__-__"></div>
-        </div>
-        <p role="alert" id="phone-error"></p>
-        <label for="wish">Что хотите изменить?</label>
-        <textarea id="wish" rows="2" maxlength="600" placeholder="Например, шуба тесна в плечах, хочу убрать капюшон"></textarea>
-        <button type="submit" class="btn">Посмотреть заявку <svg aria-hidden="true"><use href="assets/icons.svg#arrow-right"></use></svg></button>
-      </form>
-      <div id="review" hidden>
-        <div id="summary"></div>
-        <p class="demo">Так будет выглядеть заявка для мастера. Ничего не отправлено.</p>
-        <div class="actions"><button id="back" class="btn"><svg aria-hidden="true"><use href="assets/icons.svg#pencil-simple"></use></svg> Изменить</button><button id="clear" class="plain">Очистить</button></div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="main-title">
+    <img class="fitting" src="assets/img/fitting-1840.webp" srcset="assets/img/fitting-1060.webp 1060w, assets/img/fitting-1840.webp 1840w" sizes="(max-width:740px) 202vw, 100vw" width="1840" height="856" fetchpriority="high" alt="">
+    <div class="wrap intro">
+      <a class="place" href="#contacts"><svg aria-hidden="true"><use href="assets/symbols.svg#map-pin"></use></svg> Пермь, Полины Осипенко, 56</a>
+      <h1 id="main-title">Перешив шуб<br>и дублёнок</h1>
+      <p>Из длинной шубы сошьём короткую куртку. Если вещь стала тесной, подберём более свободный крой.</p>
+      <div class="actions">
+        <a class="action" href="#works">Смотреть работы <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-down"></use></svg></a>
+        <a class="secondary" href="#price">Узнать цены <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-down-right"></use></svg></a>
       </div>
     </div>
-  </dialog>
+  </section>
+  <section class="wrap section" id="works">
+    <div class="toolbar">
+      <h2>До и после</h2>
+      <div class="filters" role="group" aria-label="Выбрать вид работы">
+        <button data-filter="all" aria-pressed="true">Все работы</button>
+        <button data-filter="fur" aria-pressed="false">Шубы</button>
+        <button data-filter="sheep" aria-pressed="false">Дублёнки</button>
+        <button data-filter="tone" aria-pressed="false">Цвет меха</button>
+      </div>
+    </div>
+    <div class="examples" id="cases">
+    <article data-category="fur" data-id="3772" id="work-3772">
+      <div class="pair">
+      <button class="frame before" aria-label="Куртка из стриженой норки. До переделки, увеличить" data-image="0"><img width="1280" height="1280" alt="" src="assets/img/work-3772-front-800.webp" srcset="assets/img/work-3772-front-800.webp 800w, assets/img/work-3772-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>До</span></button>
+      <button class="frame after" aria-label="Куртка из стриженой норки. После переделки, увеличить" data-image="1"><img width="1280" height="1280" alt="" src="assets/img/work-3772-front-800.webp" srcset="assets/img/work-3772-front-800.webp 800w, assets/img/work-3772-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>После</span></button>
+      </div>
+      <div class="byline"><button class="expand" data-image="1"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> Другой ракурс</button><a href="https://vk.ru/wall-76214114_3772" target="_blank" rel="noopener noreferrer">Оригинал в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></div>
+      <h3>Куртка из стриженой норки</h3>
+      <p>Шуба стала тесной. Сшили из неё короткую куртку на молнии. Светлый мех оставили на рукавах и по низу куртки.</p>
+      <div class="offer"><div><small>Перекрой шубы по прайсу</small><strong>40&nbsp;000 - 65&nbsp;000&nbsp;₽</strong></div>
+      <button class="line" data-ask="У меня шуба стала тесной. Можно ли перешить ее в короткую куртку, как в этой работе?">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+    </article>
+    <article data-category="sheep" data-id="3511" id="work-3511">
+      <div class="pair">
+      <button class="frame before" aria-label="Воротник вместо капюшона. До переделки, увеличить" data-image="0"><img width="1280" height="1280" alt="" src="assets/img/work-3511-front-800.webp" srcset="assets/img/work-3511-front-800.webp 800w, assets/img/work-3511-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>До</span></button>
+      <button class="frame after" aria-label="Воротник вместо капюшона. После переделки, увеличить" data-image="1"><img width="1280" height="1280" alt="" src="assets/img/work-3511-front-800.webp" srcset="assets/img/work-3511-front-800.webp 800w, assets/img/work-3511-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>После</span></button>
+      </div>
+      <div class="byline"><button class="expand" data-image="1"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> Другой ракурс</button><a href="https://vk.ru/wall-76214114_3511" target="_blank" rel="noopener noreferrer">Оригинал в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></div>
+      <h3>Воротник вместо капюшона</h3>
+      <p>Дублёнку укоротили и за счёт этого сделали просторнее. Убрали приталенный крой, а из капюшона сшили отложной воротник.</p>
+      <div class="offer"><div><small>Перешив дублёнки по прайсу</small><strong>25&nbsp;000 - 40&nbsp;000&nbsp;₽</strong></div>
+      <button class="line" data-ask="Хочу сделать дубленку свободнее и заменить капюшон на воротник, как здесь. Можно так переделать мою?">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+    </article>
+    <article data-category="fur" data-id="3540" id="work-3540" hidden>
+      <div class="pair">
+      <button class="frame before" aria-label="Косуха из двух шуб. До переделки, увеличить" data-image="0"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3540-front-800.webp" srcset="assets/img/work-3540-front-800.webp 800w, assets/img/work-3540-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>До</span></button>
+      <button class="frame after" aria-label="Косуха из двух шуб. После переделки, увеличить" data-image="1"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3540-front-800.webp" srcset="assets/img/work-3540-front-800.webp 800w, assets/img/work-3540-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>После</span></button>
+      </div>
+      <div class="byline"><button class="expand" data-image="1"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> Другой ракурс</button><a href="https://vk.ru/wall-76214114_3540" target="_blank" rel="noopener noreferrer">Оригинал в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></div>
+      <h3>Косуха из двух шуб</h3>
+      <p>Из двух норковых шуб сшили одну косуху. Поперечные полосы меха развернули вдоль и добавили косую молнию.</p>
+      <div class="offer"><div><small>Перекрой шубы по прайсу</small><strong>40&nbsp;000 - 65&nbsp;000&nbsp;₽</strong></div>
+      <button class="line" data-ask="Хочу сшить косуху из норки, как в этом примере. Как понять, хватит ли моего меха?">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+    </article>
+    <article data-category="sheep" data-id="3766" id="work-3766" hidden>
+      <div class="pair">
+      <button class="frame before" aria-label="Свободная дублёнка на молнии. До переделки, увеличить" data-image="0"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3766-front-800.webp" srcset="assets/img/work-3766-front-800.webp 800w, assets/img/work-3766-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>До</span></button>
+      <button class="frame after" aria-label="Свободная дублёнка на молнии. После переделки, увеличить" data-image="1"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3766-front-800.webp" srcset="assets/img/work-3766-front-800.webp 800w, assets/img/work-3766-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>После</span></button>
+      </div>
+      <div class="byline"><button class="expand" data-image="1"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> Другой ракурс</button><a href="https://vk.ru/wall-76214114_3766" target="_blank" rel="noopener noreferrer">Оригинал в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></div>
+      <h3>Свободная дублёнка на молнии</h3>
+      <p>Дублёнку расширили, опустили линию плеча и заменили пуговицы молнией. Меховой капюшон сохранили.</p>
+      <div class="offer"><div><small>Цена этой работы</small><strong>35&nbsp;000&nbsp;₽</strong></div>
+      <button class="line" data-ask="Мне понравилась ваша работа с черной дубленкой. Можно ли увеличить размер моей и заменить пуговицы молнией?">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+    </article>
+    <article data-category="tone" data-id="3173" id="work-3173" hidden>
+      <div class="pair">
+      <button class="frame before" aria-label="Тонирование меха. До переделки, увеличить" data-image="0"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3173-front-800.webp" srcset="assets/img/work-3173-front-800.webp 800w, assets/img/work-3173-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>До</span></button>
+      <button class="frame after" aria-label="Вернули цвет выгоревшему меху. После переделки, увеличить" data-image="1"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3173-front-800.webp" srcset="assets/img/work-3173-front-800.webp 800w, assets/img/work-3173-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>После</span></button>
+      </div>
+      <div class="byline"><button class="expand" data-image="1"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> Другой ракурс</button><a href="https://vk.ru/wall-76214114_3173" target="_blank" rel="noopener noreferrer">Оригинал в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></div>
+      <h3>Вернули цвет выгоревшему меху</h3>
+      <p>Шуба выгорела на солнце. Мех затонировали, чтобы вернуть ему исходный тёплый оттенок.</p>
+      <div class="offer"><div><small>Тонирование</small><strong>По запросу</strong></div>
+      <button class="line" data-ask="Шуба выгорела на солнце. Можно ли вернуть ей цвет, как в этой работе?">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+    </article>
+    <article data-category="tone" data-id="3451" id="work-3451" hidden>
+      <div class="pair">
+      <button class="frame before" aria-label="Светлая норка без желтизны. До переделки, увеличить" data-image="0"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3451-front-800.webp" srcset="assets/img/work-3451-front-800.webp 800w, assets/img/work-3451-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>До</span></button>
+      <button class="frame after" aria-label="Светлая норка без желтизны. После переделки, увеличить" data-image="1"><img width="1280" height="1280" alt="" loading="lazy" src="assets/img/work-3451-front-800.webp" srcset="assets/img/work-3451-front-800.webp 800w, assets/img/work-3451-front-1280.webp 1280w" sizes="(max-width:740px) 90vw, 46vw"><span>После</span></button>
+      </div>
+      <div class="byline"><button class="expand" data-image="1"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> Другой ракурс</button><a href="https://vk.ru/wall-76214114_3451" target="_blank" rel="noopener noreferrer">Оригинал в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></div>
+      <h3>Светлая норка без желтизны</h3>
+      <p>На светлом мехе появился жёлтый оттенок. Провели биочистку и отбеливание, сохранив фасон шубы.</p>
+      <div class="offer"><div><small>Биочистка и отбеливание</small><strong>По запросу</strong></div>
+      <button class="line" data-ask="Светлая шуба пожелтела. Подойдет ли ей такая же чистка?">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+    </article>
+    </div>
+    <div class="more-row">
+      <button class="outline" aria-expanded="false" aria-controls="cases" id="more"><span>Ещё 4 работы</span> <svg aria-hidden="true"><use href="assets/symbols.svg#caret-down"></use></svg></button>
+      <a class="external" href="https://vk.ru/indposhivperm" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/symbols.svg#vk"></use></svg> Все работы в ВК <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a>
+    </div>
+  </section>
+  <section class="section prices" id="price">
+    <div class="wrap price-layout">
+      <div class="cost-intro">
+        <h2>Услуги и цены</h2>
+        <p>Если устраивает посадка и нужно только убрать длину, полный перекрой может и не понадобиться.</p>
+        <p>Напишите, что хочется изменить. Мастер подскажет, хватит ли вашего меха и от чего зависит стоимость.</p>
+        <button class="action solid" data-ask="">Спросить мастера <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+      </div>
+      <div>
+        <div class="cost">
+       <div><h3>Укоротить шубу</h3><p>Пример для переделки в полушубок без смены фасона.</p></div>
+       <strong>до 10&nbsp;000&nbsp;₽</strong>
+       <button class="circle" data-ask="Хочу укоротить шубу, сохранив фасон." aria-label="Спросить о цене. Укоротить шубу"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+     </div>
+     <div class="cost">
+       <div><h3>Перекроить шубу</h3><p>Изменить фасон, размер или крой.</p></div>
+       <strong>40&nbsp;000 - 65&nbsp;000&nbsp;₽</strong>
+       <button class="circle" data-ask="Хочу перешить шубу. Какие фасоны можно сделать из моей?" aria-label="Спросить о цене. Перекроить шубу"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+     </div>
+     <div class="cost">
+       <div><h3>Перешить дублёнку</h3><p>Изменить посадку, длину или форму воротника.</p></div>
+       <strong>25&nbsp;000 - 40&nbsp;000&nbsp;₽</strong>
+       <button class="circle" data-ask="Хочу перешить дубленку." aria-label="Спросить о цене. Перешить дублёнку"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+     </div>
+     <div class="cost">
+       <div><h3>Мелкий ремонт меха</h3><p>Зашить разрыв, заменить крючки или петли.</p></div>
+       <strong>1&nbsp;500 - 3&nbsp;500&nbsp;₽</strong>
+       <button class="circle" data-ask="Нужно отремонтировать шубу." aria-label="Спросить о цене. Мелкий ремонт меха"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+     </div>
+     <div class="cost">
+       <div><h3>Покрасить кожу</h3><p>Обновить цвет кожаной вещи, скрыть потёртости.</p></div>
+       <strong>6&nbsp;500 - 9&nbsp;000&nbsp;₽</strong>
+       <button class="circle" data-ask="Хочу обновить цвет кожаной вещи." aria-label="Спросить о цене. Покрасить кожу"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+     </div>
+     <div class="cost">
+       <div><h3>Сшить одежду на заказ</h3><p>Пальто, платья, жакеты, брюки и другая одежда.</p></div>
+       <strong>4&nbsp;500 - 30&nbsp;000&nbsp;₽</strong>
+       <button class="circle" data-ask="Интересует индивидуальный пошив одежды." aria-label="Спросить о цене. Сшить одежду на заказ"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+     </div>
+        <p class="fine">Цены из <a href="https://m.vk.ru/indposhivperm" target="_blank" rel="noopener noreferrer">каталога ателье</a> на 25 декабря 2026 года. Для укорачивания приведён <a href="https://vk.ru/wall-76214114_3772" target="_blank" rel="noopener noreferrer">пример из ответа мастера</a>. Точная сумма зависит от состояния вещи и выбранного фасона.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap guide" id="questions">
+    <div class="workshop">
+      <img src="assets/img/studio-1200.webp" srcset="assets/img/studio-640.webp 640w, assets/img/studio-1200.webp 1200w" sizes="(max-width:740px) 92vw, 44vw" width="1200" height="900" alt="Ножницы и катушки ниток на столе портного" loading="lazy">
+    </div>
+    <div class="questions">
+      <h2>С чего начать?</h2>
+      <details open><summary>Как узнать, что можно сшить из моей шубы? <svg aria-hidden="true"><use href="assets/symbols.svg#caret-down"></use></svg></summary><p>Покажите мастеру шубу спереди и сзади. Если есть потёртости, снимите их поближе. Напишите, что неудобно и какую длину хотелось бы оставить. Подскажем варианты бесплатно.</p></details>
+      <details><summary>Можно ли сделать шубу свободнее? <svg aria-hidden="true"><use href="assets/symbols.svg#caret-down"></use></svg></summary><p>Иногда для этого хватает меха, который останется после укорачивания. Уточните, где тесно, например в плечах или в бёдрах. Мастер оценит, можно ли изменить посадку, сохранив нужную длину.</p></details>
+      <details><summary>А если хочется оставить фасон? <svg aria-hidden="true"><use href="assets/symbols.svg#caret-down"></use></svg></summary><p>Можно обсудить только длину рукавов, застёжку или воротник. Если дело в цвете меха, посмотрите, как меняется шуба после тонирования или отбеливания.</p><a class="text" href="#works" data-show="tone">Посмотреть примеры <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></details>
+      <details><summary>Сколько времени займёт работа? <svg aria-hidden="true"><use href="assets/symbols.svg#caret-down"></use></svg></summary><p>Срок зависит от переделки. Если шуба нужна к определённой дате, сразу укажите её в сообщении. Мастер подскажет, когда сможет выполнить заказ.</p></details>
+      <button class="text" data-ask="">Написать мастеру <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button>
+    </div>
+  </section>
+  <section class="reviews section" id="reviews">
+    <div class="wrap review-layout">
+      <div class="review-head">
+        <h2>Отзывы</h2>
+        <div class="turns">
+          <button class="circle" aria-label="Предыдущий отзыв" id="review-back"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-left"></use></svg></button>
+          <button class="circle" aria-label="Следующий отзыв" id="review-next"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-right"></use></svg></button>
+        </div>
+      </div>
+      <div class="quotes" aria-live="polite">
+        <figure><blockquote>«Обращаемся не первый раз переделать шубу, дубленку. Мастера делают работу качественно. Могу рекомендовать»</blockquote>
+          <figcaption>Ольга Б. <span>4 декабря 2025</span><a class="external" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/org/avtorskoye_mekhovoye_atelye/22007007330/reviews/">Яндекс Карты <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></figcaption></figure>
+        <figure hidden><blockquote>«Шикарная работа! Она как новая! Спасибо огромное! Вы никогда не останетесь без работы с такими золотыми руками!»</blockquote>
+          <figcaption>Елена Анатольевна <span>23 ноября 2024</span><a class="external" target="_blank" rel="noopener noreferrer" href="https://vk.ru/topic-76214114_48965238">ВКонтакте <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></figcaption></figure>
+        <figure hidden><blockquote>«В данный салон обращалась неоднократно по поводу срочного ремонта норковой шубки, осталась очень довольна !»</blockquote>
+          <figcaption>Татьяна <span>26 января</span><a class="external" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/org/avtorskoye_mekhovoye_atelye/22007007330/reviews/">Яндекс Карты <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap visit" id="contacts">
+    <div class="contacts">
+      <h2>Как нас найти</h2>
+      <h3>Пермь, ул. Полины Осипенко, 56</h3>
+      <p>Первый этаж, вход через магазин «Евроткань».<br>Остановка «Комсомольская площадь».</p>
+      <a class="text" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/org/avtorskoye_mekhovoye_atelye/22007007330/">Открыть в Яндекс Картах <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a>
+      <div class="call"><a href="tel:+79824745691">+7 982 474-56-91</a><small>Можно написать в MAX по этому номеру.</small></div>
+      <div class="socials">
+        <a target="_blank" rel="noopener noreferrer" href="https://vk.ru/indposhivperm"><svg aria-hidden="true"><use href="assets/symbols.svg#vk"></use></svg> ВКонтакте</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://t.me/+79824745691"><svg aria-hidden="true"><use href="assets/symbols.svg#telegram-logo"></use></svg> Telegram</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://wa.me/79824745691"><svg aria-hidden="true"><use href="assets/symbols.svg#whatsapp-logo"></use></svg> WhatsApp</a>
+      </div>
+      <p class="fine">Перед поездкой уточните часы работы по телефону.</p>
+    </div>
+    <div class="map">
+      <iframe title="Авторское меховое ателье на Яндекс Картах" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=22007007330&amp;ol=biz&amp;z=17&amp;lang=ru_RU" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot">
+  <span>Авторское меховое ателье <small>Пермь</small></span>
+  <div><button id="theme" class="external"><svg aria-hidden="true"><use href="assets/symbols.svg#moon"></use></svg> <span>Тёмная тема</span></button><a class="circle" href="#top" aria-label="Наверх"><svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up"></use></svg></a></div>
+</div></footer>
+<div class="mbar" inert>
+  <button class="action solid" data-ask=""><svg aria-hidden="true"><use href="assets/symbols.svg#chat-circle-dots"></use></svg> Написать мастеру</button><a class="circle" href="tel:+79824745691" aria-label="Позвонить в ателье"><svg aria-hidden="true"><use href="assets/symbols.svg#phone"></use></svg></a>
+</div>
+<dialog id="look" aria-labelledby="look-title">
+  <div class="lightbox">
+    <button class="circle close" aria-label="Закрыть фото" autofocus><svg aria-hidden="true"><use href="assets/symbols.svg#x"></use></svg></button>
+    <h2 id="look-title">Работа ателье</h2>
+    <div class="view-options" role="group" aria-label="Сравнить">
+      <button aria-pressed="false">До</button><button aria-pressed="false">После</button>
+    </div>
+    <div class="single frame"><img width="1280" height="1280" alt="" id="zoomed"></div>
+    <div class="bottom"><button class="external" id="flip"><svg aria-hidden="true"><use href="assets/symbols.svg#images"></use></svg> <span>Другой ракурс</span></button><button class="line" id="like">Хочу так же <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></button></div>
+  </div>
+</dialog>
+<dialog id="connect" aria-labelledby="contact-title">
+  <div class="message">
+    <button class="circle close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="assets/symbols.svg#x"></use></svg></button>
+    <h2 id="contact-title">Написать мастеру</h2>
+    <div id="copyblock" hidden>
+      <p id="chosen"></p>
+      <label for="draft">Текст можно изменить</label>
+      <textarea rows="4" id="draft" maxlength="650" spellcheck="false"></textarea>
+      <button id="copy" class="external"><svg aria-hidden="true"><use href="assets/symbols.svg#copy-simple"></use></svg> <span aria-live="polite">Скопировать текст</span></button>
+    </div>
+    <p id="hint">Выберите удобный мессенджер. Можно сразу приложить в чате снимки вещи и рассказать, что хотите изменить.</p>
+    <div class="channels">
+      <a href="https://vk.me/indposhivperm" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/symbols.svg#vk"></use></svg> ВКонтакте <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a>
+      <a href="https://t.me/+79824745691" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/symbols.svg#telegram-logo"></use></svg> Telegram <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a>
+      <a id="wa" href="https://wa.me/79824745691" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="assets/symbols.svg#whatsapp-logo"></use></svg> WhatsApp <svg aria-hidden="true"><use href="assets/symbols.svg#arrow-up-right"></use></svg></a>
+    </div>
+    <a class="talk" href="tel:+79824745691"><svg aria-hidden="true"><use href="assets/symbols.svg#phone"></use></svg> +7 982 474-56-91</a>
+  </div>
+</dialog>
 </body>
 </html>
