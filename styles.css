@@ -409,8 +409,8 @@ dialog h2{font-size:clamp(24px,2.2vw,33px);line-height:1.26;letter-spacing:-.03e
 .order-contacts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .order-actions,.letter-actions{display:flex;align-items:center;gap:22px;margin-top:5px}
 .order-actions p{font-size:13px;line-height:1.5;max-width:20em}
-.order-actions .action{min-height:52px;font-size:15px}
-.order-actions .action:hover svg{transform:translateX(3px)}
+.order-actions .action,.letter-actions .action{min-height:52px;font-size:15px}
+.order-actions .action:hover svg,.letter-actions .action:hover svg{transform:translateX(3px)}
 #request [aria-invalid=true]{border-color:var(--alert)!important}
 .error:not(:empty){font-size:14px;color:var(--alert);margin-top:6px}
 #request :disabled{opacity:.62;cursor:progress}
@@ -429,6 +429,7 @@ dialog h2{font-size:clamp(24px,2.2vw,33px);line-height:1.26;letter-spacing:-.03e
 #letter-fields dd{margin:0;white-space:pre-line}
 #letter-images img{width:min(16%,103px);height:auto;aspect-ratio:.88}
 .letter-actions{margin-top:21px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+#demo-status{font-size:15px;font-weight:510;color:var(--ink);outline:none}
 #clear-order{font-size:14px;color:var(--sub)}
 .foot>a{font-size:14px}
 @media(max-width:1090px){
@@ -469,8 +470,9 @@ dialog h2{font-size:clamp(24px,2.2vw,33px);line-height:1.26;letter-spacing:-.03e
  .order-contacts{grid-template-columns: .85fr 1.15fr}
  .order-actions{display:grid;margin-top:4px;text-align:center}
  #edit-order{margin:15px 0 6px;font-size:15px}
- .letter-actions{gap:16px}
- .letter-actions .line{font-size:14px;min-height:45px}
+ .letter-actions{flex-direction:column;gap:12px;text-align:center}
+ .letter-actions .action{width:100%;font-size:14px;min-height:48px}
+ #clear-order{min-height:38px}
  .order-preview h3{font-size:18px}
  .foot{flex-wrap:wrap;gap:3px 10px}
  .foot>a{order:3;flex-basis:100%;justify-content:flex-start;font-size:13px;min-height:33px}

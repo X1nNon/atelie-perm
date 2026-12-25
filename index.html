@@ -16,8 +16,8 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/onest-cyrillic.woff2">
   <link rel="preload" as="image" imagesrcset="assets/img/fitting-1060.webp 1060w, assets/img/fitting-1840.webp 1840w" imagesizes="(max-width:740px) 202vw, 100vw">
   <script>try { if(localStorage.getItem('perm-view')==='night') document.documentElement.dataset.view='night' } catch {}</script>
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script defer src="app.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="app.js?v=5"></script>
 </head>
 <body id="top">
 <a class="skip" href="#works">К работам</a>
@@ -232,14 +232,14 @@
         </div>
         <div class="order-actions">
           <button class="action solid" type="submit" id="review-order" disabled>Проверить заявку <svg aria-hidden="true"><use href="assets/symbols.svg?v=3#arrow-right"></use></svg></button>
-          <p>В макете письмо можно посмотреть без отправки.</p>
+          <p>Это макет. Фото и контакты останутся на вашем устройстве.</p>
         </div>
       </div>
     </form>
     <div id="letter" class="order-preview" hidden tabindex="-1">
       <div>
         <h2>Ваша заявка</h2>
-        <p>Такое письмо получит мастер. В макете отправка отключена.</p>
+        <p>Проверьте номер телефона и детали заявки. В макете отправка отключена.</p>
         <button type="button" class="text" id="edit-order"><svg aria-hidden="true"><use href="assets/symbols.svg?v=3#arrow-left"></use></svg> Вернуться к заявке</button>
       </div>
       <div class="envelope">
@@ -251,10 +251,10 @@
         <dl id="letter-fields"></dl>
         <div id="letter-images" hidden></div>
         <div class="letter-actions">
-          <button type="button" class="line" id="download"><svg aria-hidden="true"><use href="assets/symbols.svg?v=3#download-simple"></use></svg> Скачать письмо</button>
+          <button type="button" class="action solid" id="send-order">Отправить заявку <svg aria-hidden="true"><use href="assets/symbols.svg?v=3#arrow-right"></use></svg></button>
+          <p id="demo-status" tabindex="-1" hidden>Это макет. Заявка не отправлена в ателье.</p>
           <button type="button" class="external" id="clear-order">Очистить заявку</button>
         </div>
-        <div id="download-error" role="alert" class="error"></div>
       </div>
     </div>
   </section>

@@ -232,13 +232,13 @@ all('a[href="#request"]').forEach(link=>link.addEventListener('click',e=>{
 $('#use-work').onclick=()=>{large.close();openOrder(activeWork)};
 $('#edit-order').onclick=()=>openOrder();
 
-// Файлы остаются в этой вкладке. Для письма используем проверенные изображения.
+// Фотографии для предпросмотра остаются в этой вкладке.
 const files=[];
 const MB=1024*1024;
-const formats={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+const formats=new Set(['image/jpeg','image/png','image/webp']);
 let loading=false;
 async function preparePhoto(file){
- if(!Object.hasOwn(formats,file.type))throw Error('Выберите фото в формате JPG, PNG или WebP.');
+ if(!formats.has(file.type))throw Error('Выберите фото в формате JPG, PNG или WebP.');
  if(file.size>10*MB)throw Error('Размер каждого фото не должен превышать 10 МБ.');
  const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
  const magic=String.fromCharCode(...bytes);
@@ -249,7 +249,7 @@ async function preparePhoto(file){
  try{
    img.src=url;
    await img.decode();
-   // Крупные снимки со смартфона уменьшаем, чтобы 5 вложений поместились в одно письмо.
+   // Уменьшаем крупные снимки для предпросмотра.
    if(file.size<=2*MB)return file;
    const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
    const canvas=document.createElement('canvas');
@@ -308,7 +308,7 @@ async function addPhotos(items){
      if(files.some(item=>item.id===id)){errors.add('Это фото уже добавлено.');continue;}
      try{
        const data=await preparePhoto(file);
-       files.push({id,data,url:URL.createObjectURL(data)});
+       files.push({id,url:URL.createObjectURL(data)});
      }catch(e){errors.add(e.message);}
    }
  }finally{
@@ -327,7 +327,7 @@ drop.ondragover=e=>{e.preventDefault();drop.classList.add('active')};
 drop.ondragleave=()=>drop.classList.remove('active');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('active');addPhotos([...e.dataTransfer.files])};
 
-// Общая модель для экрана проверки и почтового файла.
+// Проверка полей и предварительный просмотр заявки.
 function contactError(el,message){
  el.setAttribute('aria-invalid',String(!!message));
  $('#'+el.id+'-error').textContent=message;
@@ -382,7 +382,8 @@ function showLetter({title,work,fields,photos}){
     image.alt='Приложенное фото '+(i+1);
     return image;
  }));
- $('#download-error').textContent='';
+ $('#send-order').hidden=false;
+ $('#demo-status').hidden=true;
  $('#clear-order').textContent='Очистить заявку';
  order.hidden=true;
  letter.hidden=false;
@@ -390,70 +391,21 @@ function showLetter({title,work,fields,photos}){
  letter.focus({preventScroll:true});
  reveal(letter);
 }
-let currentLetter;
 order.onsubmit=e=>{
  e.preventDefault();
  if(loading||!validate())return;
- currentLetter=makeLetter();
- showLetter(currentLetter);
+ showLetter(makeLetter());
 };
 reviewOrder.disabled=false;
 
-function base64Text(text){
- return btoa(String.fromCharCode(...new TextEncoder().encode(text)));
-}
-function attachment(blob){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result.split(',')[1]);
-  reader.onerror=reject;
-  reader.readAsDataURL(blob);
- });
-}
-async function emailFile({title,work,fields,photos}){
- const rows=['Заявка с сайта ателье','Услуга: '+title];
- if(work)rows.push('Выбранная работа: '+work.title,work.url);
- for(const [label,value] of fields)rows.push(label+': '+value);
- const boundary='atelier-'+Date.now();
- const wrap=s=>s.match(/.{1,76}/g).join('\r\n');
- const subject=['Заявка в ателье. ',title].map(s=>'=?UTF-8?B?'+base64Text(s)+'?=').join('\r\n ');
- const parts=[
-   'Date: '+new Date().toUTCString(),
-   'From: Atelier <preview@atelier.invalid>',
-   'Subject: '+subject,
-   'MIME-Version: 1.0',
-   'Content-Type: multipart/mixed; boundary="'+boundary+'"',
-   '', '--'+boundary,
-   'Content-Type: text/plain; charset=UTF-8',
-   'Content-Transfer-Encoding: base64','',
-   wrap(base64Text(rows.join('\r\n').replace(/\r?\n/g,'\r\n')))
- ];
- for(const [i,{data}] of photos.entries()){
-   const name='photo-'+(i+1)+'.'+formats[data.type];
-   parts.push('--'+boundary,'Content-Type: '+data.type+'; name="'+name+'"',
-     'Content-Disposition: attachment; filename="'+name+'"','Content-Transfer-Encoding: base64','',
-     wrap(await attachment(data)));
- }
- parts.push('--'+boundary+'--','');
- return new Blob([parts.join('\r\n')],{type:'message/rfc822'});
-}
-$('#download').onclick=async e=>{
- const btn=e.currentTarget;
- btn.disabled=true;
- const snapshot=currentLetter;
- try{
-   const file=await emailFile(snapshot);
-   if(letter.hidden||snapshot!==currentLetter)return;
-   const a=document.createElement('a');
-   a.href=URL.createObjectURL(file);
-   a.download='Заявка в ателье.eml';
-   document.body.append(a);
-   a.click();
-   a.remove();
-   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
- }catch{
-   $('#download-error').textContent='Не удалось подготовить письмо. Попробуйте ещё раз.';
- }finally{btn.disabled=false}
+// В макете завершаем сценарий локально, без передачи данных.
+$('#send-order').onclick=()=>{
+ $('#send-order').hidden=true;
+ $('#clear-order').textContent='Очистить заявку';
+ const status=$('#demo-status');
+ status.hidden=false;
+ status.focus({preventScroll:true});
+ status.scrollIntoView({block:'nearest'});
 };
 $('#clear-order').onclick=e=>{
  if(e.currentTarget.textContent==='Очистить заявку'){
@@ -465,7 +417,6 @@ $('#clear-order').onclick=e=>{
  order.reset();
  $('#photo-error').textContent='';
  drawPhotos();
- currentLetter=null;
  $('#letter-fields').replaceChildren();
  $('#letter-images').replaceChildren();
  openOrder(null,'help');
